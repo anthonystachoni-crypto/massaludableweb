@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Más Saludable - Frutos Secos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Merriweather', serif; }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+ <!-- Encabezado con imagen de fondo -->
+<header class="bg-cover bg-center text-white py-20" style="background-image: url('fondo-nueces.jpg');">
+  <div class="container mx-auto text-center">
+    <!-- Título -->
+    <h1 class="text-8xl font-bold drop-shadow-lg inline-block border-4 border-green-600 bg-green-700 bg-opacity-100 px-6 py-4 rounded-lg">
+      Más Saludable
+    </h1>
+
+    <!-- Subtítulo -->
+    <p class="text-xl mt-6 drop-shadow-md block mx-auto border-2 border-green-500 bg-green-600 bg-opacity-100 px-4 py-2 rounded-md w-fit">
+      Frutos secos de la mejor calidad
+    </p>
+  </div>
+</header>
+
+
+  <!-- Catálogo -->
+  <section class="container mx-auto py-12">
+    <h2 class="text-3xl font-bold text-center mb-8">Catálogo de Productos</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- Producto -->
+      <div class="bg-white shadow-md rounded-lg overflow-hidden text-center p-4">
+        <img src="almendra.jpg" alt="Almendra Pelada Nonpareil" class="w-full h-48 object-cover">
+        <h3 class="text-xl font-bold mt-2">Almendra Pelada Nonpareil 27/30</h3>
+        <p class="text-gray-600">Presentación: 1Kg<br>Origen: Chile</p>
+        <p class="font-bold text-lg mt-2">$ 14.012,35</p>
+        <button onclick="addToCart('Almendra Pelada Nonpareil', 14012.35)" 
+                class="mt-3 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+          Agregar 1 Kg
+        </button>
+      </div>
+
+      <div class="bg-white shadow-md rounded-lg overflow-hidden text-center p-4">
+        <img src="avellana.jpg" alt="Avellana Pelada Grande" class="w-full h-48 object-cover">
+        <h3 class="text-xl font-bold mt-2">Avellana Pelada Grande</h3>
+        <p class="text-gray-600">Presentación: 1Kg<br>Origen: Turquía</p>
+        <p class="font-bold text-lg mt-2">$ 19.388,16</p>
+        <button onclick="addToCart('Avellana Pelada Grande', 19388.16)" 
+                class="mt-3 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+          Agregar 1 Kg
+        </button>
+      </div>
+
+      <div class="bg-white shadow-md rounded-lg overflow-hidden text-center p-4">
+        <img src="castaña.jpg" alt="Castaña de Cajú Tostada" class="w-full h-48 object-cover">
+        <h3 class="text-xl font-bold mt-2">Castaña de Cajú Tostada S/s</h3>
+        <p class="text-gray-600">Presentación: 1Kg<br>Origen: Brasil</p>
+        <p class="font-bold text-lg mt-2">$ 12.408,42</p>
+        <button onclick="addToCart('Castaña de Cajú Tostada', 12408.42)" 
+                class="mt-3 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+          Agregar 1 Kg
+        </button>
+      </div>
+
+      <div class="bg-white shadow-md rounded-lg overflow-hidden text-center p-4">
+        <img src="nuez.jpg" alt="Nuez pelada Cuarta Extra Light" class="w-full h-48 object-cover">
+        <h3 class="text-xl font-bold mt-2">Nuez pelada Cuarta Extra Light</h3>
+        <p class="text-gray-600">Presentación: 1Kg</p>
+        <p class="font-bold text-lg mt-2">$ 13.608,00</p>
+        <button onclick="addToCart('Nuez pelada Extra Light', 13608.00)" 
+                class="mt-3 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+          Agregar 1 Kg
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-green-600 text-white text-center p-6 mt-6">
+    <p>📦 Contactanos por WhatsApp</p>
+    <a href="https://wa.me/541138886156"
+       target="_blank"
+       class="bg-white text-green-600 px-6 py-2 mt-2 inline-block rounded-full font-semibold shadow-md">
+       Hacer Pedido
+    </a>
+  </footer>
+
+  <!-- ===== Carrito (única copia) ===== -->
+
+  <!-- Botón flotante -->
+  <button id="toggle-cart" 
+          class="fixed bottom-6 right-6 bg-green-600 text-white p-4 rounded-full shadow-lg hover:bg-green-700 z-50"
+          aria-label="Abrir carrito">
+    🛒
+  </button>
+
+  <!-- Panel del carrito -->
+  <aside id="cart-panel" 
+         class="fixed right-0 top-0 h-full w-72 bg-white shadow-lg p-4 overflow-y-auto transform translate-x-full transition-transform duration-300 z-50">
+    <!-- Botón cerrar (nuevo) -->
+    <button id="close-cart" 
+            class="absolute top-4 right-4 text-gray-600 hover:text-black text-2xl"
+            aria-label="Cerrar carrito">✖</button>
+
+    <h2 class="text-2xl font-bold mb-4 mt-8">🛒 Carrito</h2>
+    <ul id="cart-items" class="mb-4"></ul>
+    <p class="text-lg font-semibold">Total: $<span id="cart-total">0</span></p>
+    <a id="whatsapp-checkout" href="https://wa.me/541138886156" target="_blank"
+       class="mt-4 block w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 text-center">
+       Finalizar Pedido
+    </a>
+  </aside>
+
+  <!-- ===== Scripts ===== -->
+  <script>
+    // --- Abrir/cerrar con el botón flotante ---
+    const toggleButton = document.getElementById("toggle-cart");
+    const cartPanel = document.getElementById("cart-panel");
+    const closeButton = document.getElementById("close-cart");
+
+    toggleButton.addEventListener("click", () => {
+      const estaCerrado = cartPanel.classList.contains("translate-x-full");
+      if (estaCerrado) {
+        cartPanel.classList.remove("translate-x-full"); // abrir
+        toggleButton.textContent = "➡️";
+      } else {
+        cartPanel.classList.add("translate-x-full"); // cerrar
+        toggleButton.textContent = "🛒";
+      }
+    });
+
+    // --- Cerrar con la ✖ (nuevo) ---
+    closeButton.addEventListener("click", () => {
+      cartPanel.classList.add("translate-x-full"); // cerrar
+      toggleButton.textContent = "🛒";
+    });
+
+    // --- Lógica del carrito (no tocado) ---
+    const cart = [];
+
+    function addToCart(product, price) {
+      const item = cart.find(i => i.product === product);
+      if (item) {
+        item.quantity += 1; // suma 1 Kg
+      } else {
+        cart.push({ product, price, quantity: 1 });
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const list = document.getElementById("cart-items");
+      const totalEl = document.getElementById("cart-total");
+      list.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, idx) => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+        list.innerHTML += `
+          <li class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-sm">${item.product} (x${item.quantity} Kg)</span>
+            <div class="flex items-center gap-2">
+              <button class="px-2 rounded bg-gray-200" onclick="decrease(${idx})">-</button>
+              <button class="px-2 rounded bg-gray-200" onclick="increase(${idx})">+</button>
+              <span class="min-w-[80px] text-right">$${subtotal.toFixed(2)}</span>
+              <button class="text-red-600" title="Quitar" onclick="removeItem(${idx})">✕</button>
+            </div>
+          </li>
+        `;
+      });
+
+      totalEl.textContent = total.toFixed(2);
+
+      // actualizar link de WhatsApp con detalle del carrito
+      const wa = document.getElementById("whatsapp-checkout");
+      const msg = encodeURIComponent(
+        "Hola! Quiero este pedido:\n" +
+        cart.map(i => `• ${i.quantity} Kg ${i.product} — $${(i.price * i.quantity).toFixed(2)}`).join("\n") +
+        `\nTotal: $${total.toFixed(2)}`
+      );
+      wa.href = `https://wa.me/541138886156?text=${msg}`;
+    }
+
+    function increase(index) {
+      cart[index].quantity += 1;
+      renderCart();
+    }
+
+    function decrease(index) {
+      cart[index].quantity = Math.max(1, cart[index].quantity - 1);
+      renderCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+  </script>
+
+</body>
+</html>
+

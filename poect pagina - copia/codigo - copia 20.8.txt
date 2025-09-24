@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Más Saludable - Frutos Secos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Merriweather', serif;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+  <!-- Encabezado con imagen de fondo -->
+  <header class="bg-cover bg-center text-white py-20" style="background-image: url('fondo-nueces.jpg');">
+    <div class="container mx-auto text-center">
+      <h1 class="text-5xl font-bold drop-shadow-lg">Más Saludable</h1>
+      <p class="text-xl mt-4 drop-shadow-md">Frutos secos de la mejor calidad</p>
+    </div>
+  </header>
+
+  <!-- Catálogo -->
+  <section class="container mx-auto py-12">
+    <h2 class="text-3xl font-bold text-center mb-8">Catálogo de Productos</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- Producto -->
+      <div class="bg-white shadow-md rounded-lg overflow-hidden">
+        <img src="almendra.jpg" alt="Almendra Pelada Nonpareil" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h3 class="text-xl font-bold">Almendra Pelada Nonpareil 27/30</h3>
+          <p class="text-gray-600">Presentación: 1Kg<br>Origen: Chile $ 14.012,35</p>
+        </div>
+      </div>
+
+      <div class="bg-white shadow-md rounded-lg overflow-hidden">
+        <img src="avellana.jpg" alt="Avellana Pelada Grande" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h3 class="text-xl font-bold">Avellana Pelada Grande</h3>
+          <p class="text-gray-600">Presentación: 1Kg<br>Origen: Turquía $ 19.388,16</p>
+        </div>
+      </div>
+
+      <div class="bg-white shadow-md rounded-lg overflow-hidden">
+        <img src="castaña.jpg" alt="Castaña de Cajú Tostada" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h3 class="text-xl font-bold">Castaña de Cajú Tostada S/s</h3>
+          <p class="text-gray-600">Presentación: 1Kg<br>Origen: Brasil $ 12.408,42</p>
+        </div>
+      </div>
+
+div class="bg-white shadow-md rounded-lg overflow-hidden">
+        <img src="castaña.jpg" alt="Nuez pelada Cuarta Extra Light" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h3 class="text-xl font-bold">Nuez pelada Cuarta Extra Ligh</h3>
+          <p class="text-gray-600">Presentación: 1Kg<br> $ 13.608,00</p>
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+
+ <footer class="bg-green-600 text-white text-center p-6 mt-6">
+  <p>📦 Pedidos por WhatsApp</p>
+  <a href="https://wa.me/qr/K4VN22UE4YYYG1"
+     target="_blank"
+     class="bg-white text-green-600 px-6 py-2 mt-2 inline-block rounded-full font-semibold shadow-md">
+     Hacer Pedido
+  </a>
+</footer>
+
+</body>
+</html>
